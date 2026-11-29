@@ -18,3 +18,5 @@ python -m pytest
 | .gitignore | Claude | wygenerowany, użyty bez zmian; sprawdzono ignorowanie __pycache__ i .venv |
 | pyproject.toml | Claude | wygenerowany, użyty bez zmian; sprawdzono `python -m pip install -e ".[dev]"` i `python -m pytest` |
 | vending/__init__.py | Claude | jednolinijkowy docstring pakietu |
+| vending/domain/errors.py | Claude | wygenerowany, użyty bez zmian; sprawdzono testami |
+| tests/test_errors.py | Claude | wygenerowane, użyte bez zmian; pytest: 5 passed |
