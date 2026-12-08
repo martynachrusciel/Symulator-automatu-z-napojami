@@ -1,0 +1,1 @@
+"""Warstwa obrazu: rysunki automatu i napojów ze znaków w terminalu."""
