@@ -52,8 +52,12 @@ a `add`, `consume`, `consume_all` i konstruktor używają tych samych reguł.
 |---|---|---|
 | .gitignore | Claude | wygenerowany, użyty bez zmian; sprawdzono ignorowanie __pycache__ i .venv |
 | pyproject.toml | Claude | wygenerowany, użyty bez zmian; sprawdzono `python -m pip install -e ".[dev]"` i `python -m pytest` |
-| vending/__init__.py | Claude | jednolinijkowy docstring pakietu |
+| vending/__init__.py | Claude | opis |
 | vending/domain/errors.py | Claude | wygenerowany, użyty bez zmian; sprawdzono testami |
 | tests/test_errors.py | Claude | wygenerowane, użyte bez zmian; pytest: 5 passed |
 | vending/domain/ingredient_stock.py | Claude | napisane z wykorzystaniem Claude do pomysłu na metody; sprawdzono testami |
 | tests/test_ingredient_stock.py | Claude | wygenerowane; pytest: 34 passed |
+| vending/image/__init__.py | Claude | opis |
+| vending/image/draw.py | Claude | `draw_machine`, `_row` i `_bar` napisane samodzielnie sprawdzając na bieżąco z Claude; tytuł zmieniony na własny; sprawdzono uruchomieniem i testami |
+| tests/test_draw.py | Claude | testy wygenerowane; pytest: 47 passed |
+| tests/test_main.py | Claude | testy wygenerowane; pytest: 47 passed |
