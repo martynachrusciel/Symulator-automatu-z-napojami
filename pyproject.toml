@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vending-automat"
-version = "0.0.1"
+version = "0.1.0"
 description = "Symulator automatu z napojami (projekt z zaawansowanego programowania obiektowego)"
 requires-python = ">=3.10"
 dependencies = []
