@@ -1,6 +1,14 @@
 # Symulator-automatu-z-napojami
 Projekt wykonany na laboratorium z Zaawansowanego Programowania Obiektowego
 
+## Uruchomienie programu z paczki wydania
+
+Platforma: Python 3.10+ (Windows, Linux, macOS).
+
+```bash
+python -m vending
+```
+
 ## Instalacja i uruchomienie testów
 
 ```bash
@@ -61,3 +69,5 @@ a `add`, `consume`, `consume_all` i konstruktor używają tych samych reguł.
 | vending/image/draw.py | Claude | `draw_machine`, `_row` i `_bar` napisane samodzielnie sprawdzając na bieżąco z Claude; tytuł zmieniony na własny; sprawdzono uruchomieniem i testami |
 | tests/test_draw.py | Claude | testy wygenerowane; pytest: 47 passed |
 | tests/test_main.py | Claude | testy wygenerowane; pytest: 47 passed |
+| .github/workflows/ci.yml | Claude | wygenerowany, użyty bez zmian; plik został najpierw zacommitowany pusty i uzupełniony w kolejnym commicie; sprawdzono zielonym przebiegiem w Actions |
+| .github/workflows/release.yml | Claude | wygenerowany, użyty bez zmian |
