@@ -25,3 +25,5 @@ class InsufficientIngredientsError(VendingError):
         super().__init__(
             f"Za mało surowca '{ingredient}': potrzeba {needed}, dostępne {available}."
         )
+class InvalidRecipeError(VendingError):
+    """Niepoprawny przepis: pusty albo zły mnożnik."""
