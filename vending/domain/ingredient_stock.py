@@ -1,6 +1,6 @@
 from collections.abc import Mapping
-
-from vending.domain.errors import InsufficientIngredientsError, InvalidIngredientError
+from vending.domain.validation import check_amount, clean_name
+from vending.domain.errors import InsufficientIngredientsError
 
 
 class IngredientStock:
@@ -14,37 +14,23 @@ class IngredientStock:
         """Konstruktor"""
         self._amounts: dict[str, int] = {}
         for name, amount in (initial or {}).items():
-            key = self._clean_name(name)
-            self._check_amount(amount, minimum=0)
+            key = clean_name(name)
+            check_amount(amount, minimum=0)
             self._amounts[key] = self._amounts.get(key, 0) + amount
 
-    @staticmethod
-    def _clean_name(name: str) -> str:
-        if not isinstance(name, str) or not name.strip():
-            raise InvalidIngredientError("Nazwa surowca nie może być pusta.")
-        return name.strip().lower()
-
-    @staticmethod
-    def _check_amount(amount: int, minimum: int) -> None:
-        if isinstance(amount, bool) or not isinstance(amount, int):
-            raise InvalidIngredientError("Ilość surowca musi być liczbą całkowitą.")
-        if amount < minimum:
-            raise InvalidIngredientError(
-                f"Ilość surowca musi wynosić co najmniej {minimum}."
-            )
 
     def add(self, name: str, amount: int) -> None:
         """Uzupełnia zapas surowca (np. po napełnieniu pojemnika)."""
-        key = self._clean_name(name)
-        self._check_amount(amount, minimum=1)
+        key = clean_name(name)
+        check_amount(amount, minimum=1)
         self._amounts[key] = self._amounts.get(key, 0) + amount
 
     def quantity(self, name: str) -> int:
         """Aktualna ilość surowca (0, jeśli automat go nie ma)."""
-        return self._amounts.get(self._clean_name(name), 0)
+        return self._amounts.get(clean_name(name), 0)
 
     def has_enough(self, name: str, amount: int) -> bool:
-        self._check_amount(amount, minimum=1)
+        check_amount(amount, minimum=1)
         return self.quantity(name) >= amount
 
     def can_supply(self, requirements: Mapping[str, int]) -> bool:
@@ -53,8 +39,8 @@ class IngredientStock:
 
     def consume(self, name: str, amount: int) -> None:
         """Zużywa surowiec albo rzuca InsufficientIngredientsError."""
-        key = self._clean_name(name)
-        self._check_amount(amount, minimum=1)
+        key = clean_name(name)
+        check_amount(amount, minimum=1)
         available = self._amounts.get(key, 0)
         if available < amount:
             raise InsufficientIngredientsError(key, amount, available)
@@ -68,8 +54,8 @@ class IngredientStock:
         """
         needed: dict[str, int] = {}
         for name, amount in requirements.items():
-            key = self._clean_name(name)
-            self._check_amount(amount, minimum=1)
+            key = clean_name(name)
+            check_amount(amount, minimum=1)
             needed[key] = needed.get(key, 0) + amount
         for key, amount in needed.items():
             available = self._amounts.get(key, 0)
